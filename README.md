@@ -8,7 +8,7 @@
 
 Upload a PDF or text file and ask questions about it. Nexus runs entirely on your own machine with Ollama, so your documents stay with you. The hosted copy does the indexing and search in your browser and uses Groq's free tier for answers.
 
-[Live demo](https://nexus-chatboot.vercel.app) · [Deployment guide](DEPLOY.md)
+[Live demo](https://nexus-neural-archive.vercel.app) · [Deployment guide](DEPLOY.md)
 
 > In the hosted demo your files stay in your browser, and only the passages needed for an answer are sent to the model. The first upload or question downloads a search model of about 23 MB.
 

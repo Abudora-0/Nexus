@@ -8,7 +8,7 @@
 
 上传 PDF 或文本文件，然后针对内容提问。Nexus 可通过 Ollama 完全在你自己的电脑上运行，文档不会离开本机。托管版本在你的浏览器里完成索引和搜索，回答则使用 Groq 的免费额度。
 
-[在线演示](https://nexus-chatboot.vercel.app) · [部署指南](../../DEPLOY.md)
+[在线演示](https://nexus-neural-archive.vercel.app) · [部署指南](../../DEPLOY.md)
 
 > 在托管演示中，文件只保存在你的浏览器里，只有回答所需的段落会发送给模型。首次上传或提问时会下载约 23 MB 的搜索模型。
 

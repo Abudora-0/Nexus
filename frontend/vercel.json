@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "nexus-chatboot.vercel.app" }],
+      "destination": "https://nexus-neural-archive.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}

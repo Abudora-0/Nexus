@@ -8,7 +8,7 @@
 
 Sube un PDF o un archivo de texto y hazle preguntas. Nexus funciona por completo en tu equipo con Ollama, así que tus documentos no salen de él. La copia alojada indexa y busca en tu navegador y usa el plan gratuito de Groq para las respuestas.
 
-[Demo en vivo](https://nexus-chatboot.vercel.app) · [Guía de despliegue](../../DEPLOY.md)
+[Demo en vivo](https://nexus-neural-archive.vercel.app) · [Guía de despliegue](../../DEPLOY.md)
 
 > En la demo alojada tus archivos se quedan en tu navegador y solo se envían al modelo los pasajes necesarios para responder. La primera subida o pregunta descarga un modelo de búsqueda de unos 23 MB.
 

@@ -8,7 +8,7 @@
 
 Envoyez un PDF ou un fichier texte et posez des questions sur son contenu. Nexus tourne entièrement sur votre machine avec Ollama, vos documents restent donc chez vous. La version hébergée indexe et cherche dans votre navigateur et utilise l'offre gratuite de Groq pour les réponses.
 
-[Démo en ligne](https://nexus-chatboot.vercel.app) · [Guide de déploiement](../../DEPLOY.md)
+[Démo en ligne](https://nexus-neural-archive.vercel.app) · [Guide de déploiement](../../DEPLOY.md)
 
 > Dans la démo en ligne, vos fichiers restent dans votre navigateur et seuls les passages nécessaires à la réponse sont envoyés au modèle. Le premier envoi ou la première question télécharge un modèle de recherche d'environ 23 Mo.
 
