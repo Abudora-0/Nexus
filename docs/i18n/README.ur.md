@@ -8,11 +8,11 @@
 
 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · **اردو**
 
-PDF یا ٹیکسٹ فائل اپ لوڈ کریں اور اس کے بارے میں سوال پوچھیں۔ Nexus، Ollama کے ذریعے مکمل طور پر آپ کے اپنے کمپیوٹر پر چلتا ہے، اس لیے دستاویزات آپ کے پاس ہی رہتی ہیں۔ ایک ہوسٹڈ کاپی یہی نظام مفت درجے کی APIs پر چلاتی ہے۔
+PDF یا ٹیکسٹ فائل اپ لوڈ کریں اور اس کے بارے میں سوال پوچھیں۔ Nexus، Ollama کے ذریعے مکمل طور پر آپ کے اپنے کمپیوٹر پر چلتا ہے، اس لیے دستاویزات آپ کے پاس ہی رہتی ہیں۔ ہوسٹڈ کاپی انڈیکسنگ اور تلاش آپ کے براؤزر میں کرتی ہے اور جوابات کے لیے Groq کا مفت درجہ استعمال کرتی ہے۔
 
 [لائیو ڈیمو](https://nexus-chatboot.vercel.app) · [ڈپلائمنٹ گائیڈ](../../DEPLOY.md)
 
-> ڈیمو کا سرور Render کے مفت پلان پر ہے اور تقریباً 15 منٹ بعد سو جاتا ہے۔ وقفے کے بعد پہلا پیغام تقریباً 50 سیکنڈ لے سکتا ہے۔
+> ہوسٹڈ ڈیمو میں آپ کی فائلیں آپ کے براؤزر ہی میں رہتی ہیں، اور ماڈل کو صرف وہ اقتباسات بھیجے جاتے ہیں جو جواب کے لیے ضروری ہوں۔ پہلی اپ لوڈ یا سوال پر تقریباً 23 MB کا تلاش والا ماڈل ڈاؤن لوڈ ہوتا ہے۔
 
 <p align="center">
   <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
@@ -32,7 +32,7 @@ PDF یا ٹیکسٹ فائل اپ لوڈ کریں اور اس کے بارے می
 ## خصوصیات
 
 - 10 MB تک PDF اور TXT اپ لوڈ
-- LanceDB میں محفوظ ٹکڑوں پر معنوی تلاش
+- معنوی تلاش، مقامی طور پر LanceDB میں اور ہوسٹڈ ڈیمو میں IndexedDB میں
 - جواب لفظ بہ لفظ آتا ہوا
 - ہر جواب کے ساتھ وہ اقتباسات جن سے وہ بنا
 - کسی بھی دستاویز کا خلاصہ
@@ -46,9 +46,9 @@ PDF یا ٹیکسٹ فائل اپ لوڈ کریں اور اس کے بارے می
 | حصہ | مقامی | ہوسٹڈ ڈیمو |
 |---|---|---|
 | چیٹ ماڈل | Ollama پر `qwen2.5:1.5b` | Groq پر `openai/gpt-oss-120b` |
-| ایمبیڈنگز | Ollama پر `nomic-embed-text` | Gemini پر `gemini-embedding-001` |
+| ایمبیڈنگز | Ollama پر `nomic-embed-text` | Gemini پر براؤزر میں `all-MiniLM-L6-v2` |
 
-بیک اینڈ FastAPI، LanceDB، pdfplumber اور httpx پر ہے۔ فرنٹ اینڈ React 19، Vite اور TypeScript پر ہے۔ `CHAT_PROVIDER` اور `EMBED_PROVIDER` سے دونوں حصے الگ الگ بدلے جا سکتے ہیں۔
+مقامی بیک اینڈ FastAPI، LanceDB، pdfplumber اور httpx پر ہے، اور `CHAT_PROVIDER` اور `EMBED_PROVIDER` سے دونوں حصے الگ الگ بدلے جا سکتے ہیں۔ ہوسٹڈ ڈیمو کو کسی سرور کی ضرورت نہیں: pdf.js، Transformers.js اور IndexedDB یہ کام براؤزر میں کرتے ہیں، اور Vercel کا ایک فنکشن Groq کو کال کرتا ہے۔ فرنٹ اینڈ React 19، Vite اور TypeScript پر ہے۔
 
 ## اپنے کمپیوٹر پر چلائیں
 
@@ -108,10 +108,13 @@ backend/
   ingestor.py      PDF or TXT to chunks
   embedder.py      chunks to vectors
   vectorstore.py   LanceDB store and search
-frontend/src/
-  App.tsx          the interface
-  api.ts           backend calls
-  chatStorage.ts   chat history in localStorage
+frontend/
+  api/chat.ts         chat function for the hosted demo
+  src/App.tsx         the interface
+  src/api.ts          picks the browser or server backend
+  src/browser/        parsing, embeddings and search in the browser
+  src/server.ts       client for the FastAPI backend
+  src/chatStorage.ts  chat history in localStorage
 ```
 
 <div dir="rtl">

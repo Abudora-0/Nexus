@@ -11,4 +11,4 @@ The license covers the code in this repository. It gives no right to use the pro
 These are not covered by the license above:
 
 - Libraries installed as dependencies keep their own licenses.
-- Answers and embeddings come from [Ollama](https://ollama.com) models, [Groq](https://groq.com) or the [Gemini API](https://ai.google.dev). Each service and model has its own terms.
+- Answers and embeddings come from [Ollama](https://ollama.com) models, [Groq](https://groq.com) or the [Gemini API](https://ai.google.dev). The hosted demo computes embeddings in the browser with [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2). Each service and model has its own terms.

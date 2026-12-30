@@ -6,7 +6,7 @@ import {
   Sparkles, Zap, Copy, Check, Cpu, Paperclip, Download, Menu,
   History, Plus, ChevronDown, ChevronRight, Layers, FileSearch,
 } from "lucide-react";
-import { uploadFile, chatStream, summarizeDoc, listDocuments, deleteDocument, getHealth } from "./api";
+import { uploadFile, chatStream, summarizeDoc, listDocuments, deleteDocument, getHealth, inBrowser } from "./api";
 import type { SourceChunk } from "./api";
 import type { ChatSession, StoredMessage } from "./chatStorage";
 import { loadSessions, saveSession, deleteSession, clearAllSessions, newSession, deriveTitle, exportMarkdown } from "./chatStorage";
@@ -47,10 +47,8 @@ export default function App() {
   const selectedDocsRef = useRef<Set<string>>(selectedDocs);
 
   useEffect(() => { listDocuments().then(setDocuments).catch(()=>{}); }, []);
-  // The demo backend (Render free tier) sleeps after ~15 min idle and can take
-  // up to ~50s to wake on the first request, so a single getHealth() attempt
-  // that fails leaves the header stuck on "connecting…" forever. Retry with
-  // backoff until it succeeds instead of giving up after one try.
+  // A self-hosted backend may still be starting (model warmup, free-tier sleep),
+  // so retry with backoff instead of leaving the header on "connecting…".
   useEffect(() => {
     let cancelled = false;
     const attempt = (n = 0) => {
@@ -126,7 +124,10 @@ export default function App() {
         (token) => setSummaryText(t => t + token),
         ()      => setSummaryLoading(false),
       );
-    } catch { setSummaryLoading(false); }
+    } catch (err) {
+      setSummaryText(`⚠️ ${(err as Error).message}`);
+      setSummaryLoading(false);
+    }
   };
 
   // ── Chat ────────────────────────────────────────────────────────
@@ -413,7 +414,9 @@ export default function App() {
             <div className="welcome">
               <div className="welcome-icon"><Cpu size={26}/></div>
               <h2>Access the archive.</h2>
-              <p>Upload a document, lock onto a target, and transmit your query. Nothing leaves this terminal.</p>
+              <p>Upload a document, lock onto a target, and transmit your query. {inBrowser
+                ? "Files stay in this browser; only the passages needed for an answer are sent to the model."
+                : "Nothing leaves this terminal."}</p>
               <div className="welcome-steps">
                 {[["I","Upload","Feed a PDF or TXT"],["II","Lock On","Select from the index"],["III","Query","Transmit your question"]].map(([n,t,d])=>(
                   <div className="step" key={n}>

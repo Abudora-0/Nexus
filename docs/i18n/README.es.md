@@ -6,11 +6,11 @@
 
 [English](../../README.md) · **Español** · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [اردو](README.ur.md)
 
-Sube un PDF o un archivo de texto y hazle preguntas. Nexus funciona por completo en tu equipo con Ollama, así que tus documentos no salen de él. Hay una copia alojada que usa el mismo proceso con API de plan gratuito.
+Sube un PDF o un archivo de texto y hazle preguntas. Nexus funciona por completo en tu equipo con Ollama, así que tus documentos no salen de él. La copia alojada indexa y busca en tu navegador y usa el plan gratuito de Groq para las respuestas.
 
 [Demo en vivo](https://nexus-chatboot.vercel.app) · [Guía de despliegue](../../DEPLOY.md)
 
-> El servidor de la demo usa el plan gratuito de Render y se duerme tras unos 15 minutos. El primer mensaje después de una pausa puede tardar cerca de 50 segundos.
+> En la demo alojada tus archivos se quedan en tu navegador y solo se envían al modelo los pasajes necesarios para responder. La primera subida o pregunta descarga un modelo de búsqueda de unos 23 MB.
 
 <p align="center">
   <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
@@ -30,7 +30,7 @@ Una terminal de neón y archivo de datos: fondo negro con una rejilla de circuit
 ## Funciones
 
 - Subida de PDF y TXT de hasta 10 MB
-- Búsqueda semántica sobre fragmentos guardados en LanceDB
+- Búsqueda semántica, con LanceDB en local e IndexedDB en la demo alojada
 - Respuestas que aparecen token a token
 - Los pasajes recuperados junto a cada respuesta
 - Resumen de cualquier documento subido
@@ -44,9 +44,9 @@ Una terminal de neón y archivo de datos: fondo negro con una rejilla de circuit
 | Parte | Local | Demo alojada |
 |---|---|---|
 | Modelo de chat | `qwen2.5:1.5b` en Ollama | `openai/gpt-oss-120b` en Groq |
-| Embeddings | `nomic-embed-text` en Ollama | `gemini-embedding-001` en Gemini |
+| Embeddings | `nomic-embed-text` en Ollama | `all-MiniLM-L6-v2` en el navegador |
 
-El backend usa FastAPI con LanceDB, pdfplumber y httpx. El frontend usa React 19, Vite y TypeScript. `CHAT_PROVIDER` y `EMBED_PROVIDER` cambian cada mitad por separado.
+El backend local usa FastAPI con LanceDB, pdfplumber y httpx, y `CHAT_PROVIDER` y `EMBED_PROVIDER` cambian cada mitad por separado. La demo alojada no necesita servidor: pdf.js, Transformers.js e IndexedDB hacen ese trabajo en el navegador, y una función de Vercel llama a Groq. El frontend usa React 19, Vite y TypeScript.
 
 ## Ejecútalo en local
 
@@ -92,10 +92,13 @@ backend/
   ingestor.py      PDF or TXT to chunks
   embedder.py      chunks to vectors
   vectorstore.py   LanceDB store and search
-frontend/src/
-  App.tsx          the interface
-  api.ts           backend calls
-  chatStorage.ts   chat history in localStorage
+frontend/
+  api/chat.ts         chat function for the hosted demo
+  src/App.tsx         the interface
+  src/api.ts          picks the browser or server backend
+  src/browser/        parsing, embeddings and search in the browser
+  src/server.ts       client for the FastAPI backend
+  src/chatStorage.ts  chat history in localStorage
 ```
 
 ## Licencia

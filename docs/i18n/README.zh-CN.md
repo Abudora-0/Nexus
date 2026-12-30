@@ -6,11 +6,11 @@
 
 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · **简体中文** · [اردو](README.ur.md)
 
-上传 PDF 或文本文件，然后针对内容提问。Nexus 可通过 Ollama 完全在你自己的电脑上运行，文档不会离开本机。另有一个托管版本，用免费额度的 API 跑同一套流程。
+上传 PDF 或文本文件，然后针对内容提问。Nexus 可通过 Ollama 完全在你自己的电脑上运行，文档不会离开本机。托管版本在你的浏览器里完成索引和搜索，回答则使用 Groq 的免费额度。
 
 [在线演示](https://nexus-chatboot.vercel.app) · [部署指南](../../DEPLOY.md)
 
-> 演示后端部署在 Render 免费套餐上，闲置约 15 分钟后会休眠。休眠后的第一条消息可能需要约 50 秒。
+> 在托管演示中，文件只保存在你的浏览器里，只有回答所需的段落会发送给模型。首次上传或提问时会下载约 23 MB 的搜索模型。
 
 <p align="center">
   <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
@@ -30,7 +30,7 @@
 ## 功能
 
 - 上传最大 10 MB 的 PDF 和 TXT
-- 在 LanceDB 中对文本分块做语义搜索
+- 语义搜索：本地存于 LanceDB，托管演示存于 IndexedDB
 - 回答逐个 token 流式输出
 - 每个回答附带检索到的原文段落
 - 为任意已上传文档生成摘要
@@ -44,9 +44,9 @@
 | 部分 | 本地 | 托管演示 |
 |---|---|---|
 | 对话模型 | Ollama 上的 `qwen2.5:1.5b` | Groq 上的 `openai/gpt-oss-120b` |
-| 向量嵌入 | Ollama 上的 `nomic-embed-text` | Gemini 上的 `gemini-embedding-001` |
+| 向量嵌入 | Ollama 上的 `nomic-embed-text` | Gemini 上的 浏览器中的 `all-MiniLM-L6-v2` |
 
-后端是 FastAPI，配合 LanceDB、pdfplumber 和 httpx。前端是 React 19、Vite 和 TypeScript。`CHAT_PROVIDER` 和 `EMBED_PROVIDER` 可以分别切换。
+本地后端是 FastAPI，配合 LanceDB、pdfplumber 和 httpx，`CHAT_PROVIDER` 和 `EMBED_PROVIDER` 可以分别切换。托管演示不需要服务器：pdf.js、Transformers.js 和 IndexedDB 在浏览器里完成这些工作，由一个 Vercel 函数调用 Groq。前端是 React 19、Vite 和 TypeScript。
 
 ## 本地运行
 
@@ -92,10 +92,13 @@ backend/
   ingestor.py      PDF or TXT to chunks
   embedder.py      chunks to vectors
   vectorstore.py   LanceDB store and search
-frontend/src/
-  App.tsx          the interface
-  api.ts           backend calls
-  chatStorage.ts   chat history in localStorage
+frontend/
+  api/chat.ts         chat function for the hosted demo
+  src/App.tsx         the interface
+  src/api.ts          picks the browser or server backend
+  src/browser/        parsing, embeddings and search in the browser
+  src/server.ts       client for the FastAPI backend
+  src/chatStorage.ts  chat history in localStorage
 ```
 
 ## 许可证

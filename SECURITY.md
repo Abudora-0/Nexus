@@ -17,4 +17,4 @@ You should get a reply within 7 days. Please give a fix a reasonable time to shi
 ## Notes for this project
 
 - `GROQ_API_KEY` and `GEMINI_API_KEY` belong in `backend/.env` or the host's dashboard and never in git.
-- The hosted demo has no accounts. Documents uploaded there can be listed, queried and deleted by other visitors, so do not upload anything private.
+- The hosted demo has no accounts. Documents stay in your browser's storage, but the passages needed to answer a question are sent to Groq, so do not upload anything private.

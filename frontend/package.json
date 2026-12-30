@@ -11,10 +11,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
     "@types/react-syntax-highlighter": "^15.5.13",
     "axios": "^1.16.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-dropzone": "^15.0.0",

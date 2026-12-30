@@ -6,11 +6,11 @@
 
 [English](../../README.md) · [Español](README.es.md) · **Français** · [简体中文](README.zh-CN.md) · [اردو](README.ur.md)
 
-Envoyez un PDF ou un fichier texte et posez des questions sur son contenu. Nexus tourne entièrement sur votre machine avec Ollama, vos documents restent donc chez vous. Une version hébergée fait tourner la même chaîne sur des API gratuites.
+Envoyez un PDF ou un fichier texte et posez des questions sur son contenu. Nexus tourne entièrement sur votre machine avec Ollama, vos documents restent donc chez vous. La version hébergée indexe et cherche dans votre navigateur et utilise l'offre gratuite de Groq pour les réponses.
 
 [Démo en ligne](https://nexus-chatboot.vercel.app) · [Guide de déploiement](../../DEPLOY.md)
 
-> Le serveur de la démo est sur l'offre gratuite de Render et s'endort après environ 15 minutes. Le premier message après une pause peut prendre près de 50 secondes.
+> Dans la démo en ligne, vos fichiers restent dans votre navigateur et seuls les passages nécessaires à la réponse sont envoyés au modèle. Le premier envoi ou la première question télécharge un modèle de recherche d'environ 23 Mo.
 
 <p align="center">
   <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
@@ -30,7 +30,7 @@ Un terminal néon et une archive de données : fond noir avec une grille de circ
 ## Fonctionnalités
 
 - Envoi de PDF et TXT jusqu'à 10 Mo
-- Recherche sémantique sur des fragments stockés dans LanceDB
+- Recherche sémantique, avec LanceDB en local et IndexedDB dans la démo en ligne
 - Des réponses affichées token par token
 - Les passages retrouvés affichés avec chaque réponse
 - Un résumé de n'importe quel document envoyé
@@ -44,9 +44,9 @@ Un terminal néon et une archive de données : fond noir avec une grille de circ
 | Élément | Local | Démo hébergée |
 |---|---|---|
 | Modèle de chat | `qwen2.5:1.5b` sur Ollama | `openai/gpt-oss-120b` sur Groq |
-| Embeddings | `nomic-embed-text` sur Ollama | `gemini-embedding-001` sur Gemini |
+| Embeddings | `nomic-embed-text` sur Ollama | `all-MiniLM-L6-v2` dans le navigateur |
 
-Le backend utilise FastAPI avec LanceDB, pdfplumber et httpx. Le frontend utilise React 19, Vite et TypeScript. `CHAT_PROVIDER` et `EMBED_PROVIDER` règlent chaque moitié séparément.
+Le backend local utilise FastAPI avec LanceDB, pdfplumber et httpx, et `CHAT_PROVIDER` et `EMBED_PROVIDER` règlent chaque moitié séparément. La démo en ligne n'a pas besoin de serveur : pdf.js, Transformers.js et IndexedDB font ce travail dans le navigateur, et une fonction Vercel appelle Groq. Le frontend utilise React 19, Vite et TypeScript.
 
 ## Lancer en local
 
@@ -92,10 +92,13 @@ backend/
   ingestor.py      PDF or TXT to chunks
   embedder.py      chunks to vectors
   vectorstore.py   LanceDB store and search
-frontend/src/
-  App.tsx          the interface
-  api.ts           backend calls
-  chatStorage.ts   chat history in localStorage
+frontend/
+  api/chat.ts         chat function for the hosted demo
+  src/App.tsx         the interface
+  src/api.ts          picks the browser or server backend
+  src/browser/        parsing, embeddings and search in the browser
+  src/server.ts       client for the FastAPI backend
+  src/chatStorage.ts  chat history in localStorage
 ```
 
 ## Licence
